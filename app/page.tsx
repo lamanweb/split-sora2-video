@@ -2,10 +2,11 @@
 import { useState, useEffect } from "react"
 import SceneDetector from "@/components/scene-detector"
 import ImageMerger from "@/components/image-merger"
+import CutGenerator from "@/components/cut-generator"
 import { SegmentedControl } from "@/components/ui/segmented-control"
 import { translations, type Language } from "@/lib/translations"
 
-type Tab = "scene-detector" | "image-merger"
+type Tab = "scene-detector" | "image-merger" | "cut-generator"
 
 export default function Home() {
   const [language, setLanguage] = useState<Language>("ja")
@@ -58,6 +59,7 @@ export default function Home() {
             options={[
               { value: "scene-detector", label: language === "ja" ? "シーン検出" : "Scene Detector" },
               { value: "image-merger", label: language === "ja" ? "画像統合" : "Image Merger" },
+              { value: "cut-generator", label: language === "ja" ? "カット生成" : "Cut Generator" },
             ]}
           />
         </div>
@@ -65,6 +67,7 @@ export default function Home() {
         {/* Tab Content */}
         {activeTab === "scene-detector" && <SceneDetector language={language} />}
         {activeTab === "image-merger" && <ImageMerger language={language} />}
+        {activeTab === "cut-generator" && <CutGenerator language={language} />}
       </div>
 
       <div className="max-w-6xl mx-auto mt-12 pt-8 border-t border-muted text-center text-sm text-muted-foreground">

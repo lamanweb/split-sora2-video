@@ -25,7 +25,7 @@ const ACCEPTED_TYPES = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp']
 
 const getMaxImages = (layoutType: GridLayoutType): number => {
   switch (layoutType) {
-    case '1x1': return 1
+    case '1x2': return 2
     case '2x2': return 4
     case '3x3': return 9
     default: return 9
@@ -56,8 +56,8 @@ export default function ImageMerger({ language }: ImageMergerProps) {
 
     const maxImages = getMaxImages(layoutType)
     if (images.length + imageFiles.length > maxImages) {
-      if (layoutType === '1x1') {
-        setError(t.maxImagesError1x1)
+      if (layoutType === '1x2') {
+        setError(t.maxImagesError1x2)
       } else if (layoutType === '2x2') {
         setError(t.maxImagesError2x2)
       } else {
@@ -445,7 +445,7 @@ export default function ImageMerger({ language }: ImageMergerProps) {
                 value={layoutType}
                 onValueChange={(value) => setLayoutType(value as GridLayoutType)}
                 options={[
-                  { value: '1x1', label: t.layout1x1 },
+                  { value: '1x2', label: t.layout1x2 },
                   { value: '2x2', label: t.layout2x2 },
                   { value: '3x3', label: t.layout3x3 },
                 ]}

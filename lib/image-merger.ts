@@ -1,5 +1,5 @@
 export type Orientation = 'portrait' | 'landscape'
-export type GridLayoutType = '1x1' | '2x2' | '3x3'
+export type GridLayoutType = '1x2' | '2x2' | '3x3'
 export type TextPosition = 'over' | 'under'
 
 export interface ImageWithText {
@@ -78,9 +78,15 @@ export function calculateGridLayout(
   let MAX_ROWS: number
   
   switch (layoutType) {
-    case '1x1':
-      MAX_COLS = 1
-      MAX_ROWS = 1
+    case '1x2':
+      // Portrait: 1列×2行（縦に2つ）、Landscape: 2列×1行（横に2つ）
+      if (orientation === 'portrait') {
+        MAX_COLS = 1
+        MAX_ROWS = 2
+      } else {
+        MAX_COLS = 2
+        MAX_ROWS = 1
+      }
       break
     case '2x2':
       MAX_COLS = 2

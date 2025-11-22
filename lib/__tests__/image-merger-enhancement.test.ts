@@ -5,13 +5,24 @@ import {
 } from '../image-merger'
 
 describe('calculateGridLayout with layoutType', () => {
-  test('1×1レイアウトで1枚の画像を配置', () => {
-    const layout = calculateGridLayout(1, 'portrait', '1x1')
+  test('1×2レイアウトで2枚の画像を配置（Portrait: 縦に2つ）', () => {
+    const layout = calculateGridLayout(2, 'portrait', '1x2')
+    
+    expect(layout.rows).toBe(2)
+    expect(layout.cols).toBe(1)
+    expect(layout.positions.length).toBe(2)
+    expect(layout.positions[0]).toEqual({ row: 0, col: 0, x: 0, y: 0 })
+    expect(layout.positions[1]).toEqual({ row: 1, col: 0, x: 0, y: 960 })
+  })
+
+  test('1×2レイアウトで2枚の画像を配置（Landscape: 横に2つ）', () => {
+    const layout = calculateGridLayout(2, 'landscape', '1x2')
     
     expect(layout.rows).toBe(1)
-    expect(layout.cols).toBe(1)
-    expect(layout.positions.length).toBe(1)
+    expect(layout.cols).toBe(2)
+    expect(layout.positions.length).toBe(2)
     expect(layout.positions[0]).toEqual({ row: 0, col: 0, x: 0, y: 0 })
+    expect(layout.positions[1]).toEqual({ row: 0, col: 1, x: 960, y: 0 })
   })
 
   test('2×2レイアウトで4枚の画像を配置', () => {
@@ -36,19 +47,19 @@ describe('calculateGridLayout with layoutType', () => {
     expect(layout.positions[8]).toEqual({ row: 2, col: 2, x: 720, y: 1280 })
   })
 
-  test('1×1レイアウトのセルサイズ計算（Portrait）', () => {
-    const layout = calculateGridLayout(1, 'portrait', '1x1')
+  test('1×2レイアウトのセルサイズ計算（Portrait: 縦に2つ）', () => {
+    const layout = calculateGridLayout(2, 'portrait', '1x2')
     
     expect(layout.cellWidth).toBe(1080)
-    expect(layout.cellHeight).toBe(1920)
+    expect(layout.cellHeight).toBe(960)
     expect(layout.outputWidth).toBe(1080)
     expect(layout.outputHeight).toBe(1920)
   })
 
-  test('1×1レイアウトのセルサイズ計算（Landscape）', () => {
-    const layout = calculateGridLayout(1, 'landscape', '1x1')
+  test('1×2レイアウトのセルサイズ計算（Landscape: 横に2つ）', () => {
+    const layout = calculateGridLayout(2, 'landscape', '1x2')
     
-    expect(layout.cellWidth).toBe(1920)
+    expect(layout.cellWidth).toBe(960)
     expect(layout.cellHeight).toBe(1080)
     expect(layout.outputWidth).toBe(1920)
     expect(layout.outputHeight).toBe(1080)
@@ -82,9 +93,9 @@ describe('calculateGridLayout with layoutType', () => {
   })
 
   test('レイアウトに応じた最大画像数の制限', () => {
-    // 1×1は最大1枚
-    const layout1x1 = calculateGridLayout(1, 'portrait', '1x1')
-    expect(layout1x1.positions.length).toBe(1)
+    // 1×2は最大2枚
+    const layout1x2 = calculateGridLayout(2, 'portrait', '1x2')
+    expect(layout1x2.positions.length).toBe(2)
     
     // 2×2は最大4枚
     const layout2x2 = calculateGridLayout(4, 'portrait', '2x2')
